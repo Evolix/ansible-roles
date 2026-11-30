@@ -123,10 +123,10 @@
   tags:
     - "apache"
 
-- name: "Copy Apache config files"
+- name: "Copy Apache default config files"
   ansible.builtin.copy:
     src: "{{ item }}"
-    dest: "../conf-available/{{ item }}"
+    dest: "{{ apache_multi_template_dir }}/conf-available/{{ item }}"
     owner: "root"
     group: "root"
     mode: "0640"
@@ -134,6 +134,20 @@
   loop:
     - "z-evolinux-defaults.conf"
     - "z-evolinux-badbots.conf"
+  notify: "Reload apache front vhost"
+  tags:
+    - "apache"
+
+
+- name: "Copy Apache custom config files"
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: "{{ apache_multi_template_dir }}/conf-available/{{ item }}"
+    owner: "root"
+    group: "root"
+    mode: "0640"
+    force: false
+  loop:
     - "zzz-evolinux-custom.conf"
   notify: "Reload apache front vhost"
   tags:

@@ -80,7 +80,8 @@ if [ -z "${php_version}" ]; then
 else
     container_name="php-fpm${php_version:0:1}.${php_version:1:1}"
     if podman container exists "${container_name}"; then
-        podman exec --user "${LOGNAME}" --interactive --workdir "${PWD}" "${container_name}" php "$@"
+        podman exec --env "PHP_INI_SCAN_DIR=:/etc/php/evolinux-common/cli/conf.d:/etc/php/evolinux-${php_version:0:1}.${php_version:1:1}/cli/conf.d" \
+        --user "${LOGNAME}" --interactive --workdir "${PWD}" "${container_name}" php "$@"
     else
         >&2 printf "ERROR: Could not find container %s.\n" "${container_name}"
         exit 1

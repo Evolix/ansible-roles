@@ -31,7 +31,7 @@
     dest: "/etc/php/evolinux-common/"
     owner: "root"
     group: "root"
-    mode: "preserve"
+    mode: "644"
     directory_mode: "755"
 
 - name: "Create /etc/php/evolinux-{{ php_multi_version }}"
@@ -118,9 +118,8 @@
   ansible.builtin.copy:
     src: "etc/systemd/"
     dest: "/etc/systemd/"
-    mode: "preserve"
+    mode: "644"
     directory_mode: "755"
-    force: false
   notify: "systemctl daemon-reload"
 
 - ansible.builtin.meta: flush_handlers

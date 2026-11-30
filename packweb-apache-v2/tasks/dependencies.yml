@@ -31,8 +31,10 @@
 - ansible.builtin.include_role:
     name: evolix/php-multi
   vars:
-    php_multi_version: "{{ item }}"
+    php_multi_version: "{{ php_version }}"
   loop: "{{ packweb_apache_v2_php_versions }}"
+  loop_control:
+    loop_var: "php_version"
 
 - ansible.builtin.include_role:
     name: evolix/webapps/evoadmin-web
