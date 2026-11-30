@@ -269,7 +269,7 @@
     src: "evolinux-default.conf.j2"
     dest: "{{ apache_multi_front_dir }}/sites-available/000-evolinux-default.conf"
     mode: "0640"
-    force: false
+    force: true
   notify: "Reload apache front vhost"
   tags:
     - "apache"
@@ -285,6 +285,11 @@
   tags:
     - "apache"
 
+- name: "Configure authentification"
+  ansible.builtin.import_tasks: "auth.yml"
+  tags:
+    - "apache"
+
 - name: "apache2@front is enabled and started"
   ansible.builtin.service:
     name: "apache2@front"
@@ -293,10 +298,6 @@
   tags:
     - "apache"
 
-- name: "Configure authentification"
-  ansible.builtin.import_tasks: "auth.yml"
-  tags:
-    - "apache"
 
 ################
 ## Status page
