@@ -112,6 +112,20 @@
     - nginx
     - ips
 
+- name: Copy evolinux_default_server_custom
+  ansible.builtin.copy:
+    src: nginx/snippets/evolinux_default_server_custom
+    dest: /etc/nginx/snippets/evolinux_default_server_custom
+    owner: www-data
+    group: www-data
+    directory_mode: "0640"
+    mode: "0640"
+    force: false
+  notify: reload nginx
+  tags:
+    - nginx
+    - ips
+
 - name: Copy private_htpasswd
   ansible.builtin.copy:
     src: nginx/snippets/private_htpasswd

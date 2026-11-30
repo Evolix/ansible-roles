@@ -3,7 +3,7 @@ server {
     listen 80 default_server;
     server_name {{ ansible_fqdn }};
 
-    #include /etc/nginx/snippets/letsencrypt.conf;
+    #include snippets/letsencrypt.conf;
     
     location / { 
        return 301 https://{{ ansible_fqdn }}$request_uri;
@@ -27,7 +27,7 @@ server {
 
     # Auth.
     satisfy any;
-    include /etc/nginx/snippets/ipaddr_whitelist;
+    include snippets/ipaddr_whitelist;
     deny all;
 
     auth_basic "Reserved {{ ansible_fqdn }}";
@@ -58,7 +58,8 @@ server {
         allow ::1;
     }
 
-    include /etc/nginx/snippets/evolinux_server_custom;
+    include snippets/evolinux_server_custom;
+    include snippets/evolinux_default_server_custom;
 }
 
 server {
