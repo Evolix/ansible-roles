@@ -178,11 +178,6 @@
   tags:
     - "apache"
 
-- name: "Configure authentification"
-  ansible.builtin.import_tasks: "auth.yml"
-  tags:
-    - "apache"
-
 - name: "Is umask already present ?"
   ansible.builtin.command:
     cmd: "grep --extended-regexp '^umask' {{ apache_multi_template_dir }}/envvars"
@@ -295,6 +290,11 @@
     name: "apache2@front"
     enabled: yes
     state: "started"
+  tags:
+    - "apache"
+
+- name: "Configure authentification"
+  ansible.builtin.import_tasks: "auth.yml"
   tags:
     - "apache"
 
