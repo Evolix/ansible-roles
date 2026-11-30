@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC2034,SC2317
 
-readonly VERSION="25.22"
+readonly VERSION="26.11"
 
 # set all programs to C language (english)
 export LC_ALL=C
@@ -113,6 +113,7 @@ sync_tasks_wrapper() {
         /var/lib/mongodb
         '/var/lib/munin/*tmp*'
         /var/lib/mysql
+        /var/lib/mariadb
         /var/lib/php/sessions
         /var/lib/php5
         /var/lib/postgres

@@ -23,6 +23,17 @@ The **patch** part changes is incremented if multiple releases happen the same m
 
 ### Security
 
+## [26.11] - 2026-11-30
+
+### Added
+
+* Exclude /var/lib/mariadb by default (default directory with Debian 14)
+* Add timeout to dump-server-state call
+
+### Changed
+
+* dump_linstordb : silent errors
+
 ## [25.12] - 2025-12-22
 
 ### Added
