@@ -5,26 +5,26 @@
     DocumentRoot /var/www/
 
     <Directory />
-        Include {{ apache_multi_template_dir }}/ipaddr_whitelist.conf
+        Include {{ apache_multi_front_dir }}/ipaddr_whitelist.conf
     </Directory>
     <Directory /var/www/>
         Options -Indexes
         Require all denied
-        Include {{ apache_multi_template_dir }}/ipaddr_whitelist.conf
+        Include {{ apache_multi_front_dir }}/ipaddr_whitelist.conf
     </Directory>
 
     # Munin. We need to set Directory directive as Alias take precedence.
     Alias /munin /var/cache/munin/www
     <Directory /var/cache/munin/>
         Require all denied
-        Include {{ apache_multi_template_dir }}/ipaddr_whitelist.conf
+        Include {{ apache_multi_front_dir }}/ipaddr_whitelist.conf
     </Directory>
     # munin-cgi-graph, used for zooming on graphs.
     ScriptAlias /munin-cgi/munin-cgi-graph /usr/lib/munin/cgi/munin-cgi-graph
     <Location /munin-cgi/munin-cgi-graph>
         Options +ExecCGI
         Require all denied
-        Include {{ apache_multi_template_dir }}/ipaddr_whitelist.conf
+        Include {{ apache_multi_front_dir }}/ipaddr_whitelist.conf
     </Location>
 
     # For CGI Scripts. We need to set Directory directive as ScriptAlias take precedence.
@@ -32,7 +32,7 @@
     <Directory /usr/lib/cgi-bin>
         Options +ExecCGI -MultiViews +SymLinksIfOwnerMatch
         Require all denied
-        Include {{ apache_multi_template_dir }}/ipaddr_whitelist.conf
+        Include {{ apache_multi_front_dir }}/ipaddr_whitelist.conf
     </Directory>
 
     # Mailgraph configuration
@@ -40,7 +40,7 @@
     <Directory /usr/share/mailgraph>
         DirectoryIndex mailgraph.cgi
         Require all denied
-        Include {{ apache_multi_template_dir }}/ipaddr_whitelist.conf
+        Include {{ apache_multi_front_dir }}/ipaddr_whitelist.conf
         Options +FollowSymLinks +ExecCGI
         AddHandler cgi-script .cgi
     </Directory>
@@ -66,7 +66,7 @@
     <IfModule mod_status.c>
         <Location /server-status-{{ apache_serverstatus_suffix | mandatory }}>
             SetHandler server-status
-            include {{ apache_multi_template_dir }}/ipaddr_whitelist.conf
+            include {{ apache_multi_front_dir }}/ipaddr_whitelist.conf
             Require local
         </Location>
     </IfModule>
@@ -87,12 +87,12 @@
         # We override these 2 Directory directives setted in apache2.conf.
         # We want no access except from allowed IP address.
         <Directory />
-            Include {{ apache_multi_template_dir }}/ipaddr_whitelist.conf
+            Include {{ apache_multi_front_dir }}/ipaddr_whitelist.conf
         </Directory>
         <Directory /var/www/>
             Options -Indexes
             Require all denied
-            Include {{ apache_multi_template_dir }}/ipaddr_whitelist.conf
+            Include {{ apache_multi_front_dir }}/ipaddr_whitelist.conf
         </Directory>
 
         SSLEngine on
@@ -103,12 +103,12 @@
         Alias /munin /var/cache/munin/www
         <Directory /var/cache/munin/>
             Require all denied
-            Include {{ apache_multi_template_dir }}/ipaddr_whitelist.conf
+            Include {{ apache_multi_front_dir }}/ipaddr_whitelist.conf
         </Directory>
         <Directory /usr/lib/munin/cgi/>
             Options -Indexes
             Require all denied
-            Include {{ apache_multi_template_dir }}/ipaddr_whitelist.conf
+            Include {{ apache_multi_front_dir }}/ipaddr_whitelist.conf
         </Directory>
 
         # For CGI Scripts. We need to set Directory directive as ScriptAlias take precedence.
@@ -116,7 +116,7 @@
         <Directory /usr/lib/cgi-bin>
             Options +ExecCGI -MultiViews +SymLinksIfOwnerMatch
             Require all denied
-            Include {{ apache_multi_template_dir }}/ipaddr_whitelist.conf
+            Include {{ apache_multi_front_dir }}/ipaddr_whitelist.conf
         </Directory>
         ScriptAlias /munin-cgi/munin-cgi-graph /usr/lib/munin/cgi/munin-cgi-graph
         <Location /munin-cgi/munin-cgi-graph>
@@ -125,7 +125,7 @@
                 SetHandler fcgid-script
             </IfModule>
             Require all denied
-            Include {{ apache_multi_template_dir }}/ipaddr_whitelist.conf
+            Include {{ apache_multi_front_dir }}/ipaddr_whitelist.conf
         </Location>
 
         # Mailgraph configuration
@@ -133,7 +133,7 @@
         <Directory /usr/share/mailgraph>
             DirectoryIndex mailgraph.cgi
             Require all denied
-            Include {{ apache_multi_template_dir }}/ipaddr_whitelist.conf
+            Include {{ apache_multi_front_dir }}/ipaddr_whitelist.conf
             Options +FollowSymLinks +ExecCGI
             AddHandler cgi-script .cgi
         </Directory>
@@ -148,7 +148,7 @@
         <IfModule mod_status.c>
             <Location /server-status-{{ apache_serverstatus_suffix | mandatory }}>
                 SetHandler server-status
-                include {{ apache_multi_template_dir }}/ipaddr_whitelist.conf
+                include {{ apache_multi_front_dir }}/ipaddr_whitelist.conf
                 Require local
             </Location>
         </IfModule>
