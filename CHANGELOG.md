@@ -82,6 +82,7 @@ The **patch** part is incremented if multiple releases happen the same month
 * php-multi: use complete containers names
 * redis: create directory `redis_data_dir_prefix` at runtime if missing
 * webapps/evoadmin-web: Clone packweb-debian13 if evoadmin_multiinstance #255
+* apache-multi: add and use a custom apache2-setup-instance
 
 ### Fixed
 

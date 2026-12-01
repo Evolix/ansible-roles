@@ -202,13 +202,10 @@
 
 - name: "Create /usr/local/sbin/apache2-setup-instance"
   ansible.builtin.copy:
-    src: "/usr/share/doc/apache2/examples/setup-instance"
+    src: "usr/local/sbin/apache2-setup-instance"
     dest: "/usr/local/sbin/apache2-setup-instance"
-    remote_src: true
     mode: "755"
-    directory_mode: "preserve"
-    follow: false
-    local_follow: false
+    # FIXME We may want to have a switch for force
     force: false
   tags:
     - "apache"
