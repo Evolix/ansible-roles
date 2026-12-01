@@ -43,11 +43,13 @@ else
     chmod 755 /etc/init.d/apache2-$SUFFIX
 fi
 
+mount -o remount,rw /usr
 echo -n Setting up symlinks: 
 for a in a2enmod a2dismod a2ensite a2dissite a2enconf a2disconf apache2ctl ; do
 	echo -n " $a-$SUFFIX"
 	ln -s /usr/sbin/$a /usr/local/sbin/$a-$SUFFIX
 done
+mount -o remount /usr
 echo
 
 echo Setting up /etc/logrotate.d/apache2-$SUFFIX and /var/log/apache2-$SUFFIX ...
@@ -61,6 +63,11 @@ fi
 mkdir /var/log/apache2-$SUFFIX
 chmod 750 /var/log/apache2-$SUFFIX
 chown root:adm /var/log/apache2-$SUFFIX
+
+echo "Create empty initial log files in /var/log/apache2-$SUFFIX"
+install --mode 0640 --owner root --group adm /dev/null /var/log/apache2-$SUFFIX/access.log
+install --mode 0640 --owner root --group adm /dev/null /var/log/apache2-$SUFFIX/other_vhosts_access.log
+install --mode 0640 --owner root --group adm /dev/null /var/log/apache2-$SUFFIX/error.log
 
 echo "Setting up /etc/default/apache-htcacheclean-$SUFFIX"
 cp -a /etc/default/apache-htcacheclean /etc/default/apache-htcacheclean-$SUFFIX
