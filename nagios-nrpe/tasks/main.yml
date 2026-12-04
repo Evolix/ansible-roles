@@ -48,6 +48,7 @@
       - libfcgi-client-perl
       - ruby-crack
       - libmonitoring-plugin-perl
+      - libnet-dns-perl
     state: present
   when:
     - ansible_distribution == "Debian"

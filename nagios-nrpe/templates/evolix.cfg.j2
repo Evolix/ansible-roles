@@ -60,7 +60,7 @@ command[check_minifirewall]={{ monitoringctl_wrapper_path }} --name minifirewall
 #command[check_proxy]={{ monitoringctl_wrapper_path }} --name proxy -- /usr/lib/nagios/plugins/check_http -H {{ nagios_nrpe_check_proxy_host }}
 #command[check_redis]={{ monitoringctl_wrapper_path }} --name redis -- /usr/lib/nagios/plugins/check_tcp -p 6379
 #command[check_clamd]={{ monitoringctl_wrapper_path }} --name clamd -- /usr/lib/nagios/plugins/check_clamd -H /var/run/clamav/clamd.ctl -v
-#command[check_clamav_db]={{ monitoringctl_wrapper_path }} --name clamav_db -- /usr/lib/nagios/plugins/check_file_age -w 86400 -c 172800 -f /var/lib/clamav/daily.cld
+#command[check_clamav_db]={{ monitoringctl_wrapper_path }} --name clamav_db -- /usr/lib/nagios/plugins/check_clamav
 #command[check_ssl]={{ monitoringctl_wrapper_path }} --name ssl -- /usr/lib/nagios/plugins/check_http -f follow -I 127.0.0.1 -S -p 443 -H ssl.evolix.net -C 15,5
 #command[check_domains]={{ monitoringctl_wrapper_path }} --name domains -- sudo {{ nagios_plugins_directory }}/check_domains
 #command[check_elasticsearch]={{ monitoringctl_wrapper_path }} --name elasticsearch -- /usr/lib/nagios/plugins/check_http -I 127.0.0.1 -u /_cat/health?h=st -p 9200 -r 'red' --invert-regex

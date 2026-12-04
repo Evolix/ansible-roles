@@ -25,6 +25,7 @@ The **patch** part is incremented if multiple releases happen the same month
 
 * evobackup-client: upstream release 26.11
 * listupgrade: upstream release 26.11
+* nagios-nrpe: use correct check for clamav db freshness
 * squid: add ^packagecloud.io$ for Crowdsec
 
 ### Fixed
