@@ -266,7 +266,11 @@ sync() {
         log "SYNC_TASKS - sync=${sync_name}: skip mtree (disabled)"
     fi
 
-    rsync_bin=$(command -v rsync)
+    if command -v rsync-no-vanished > /dev/null; then
+        rsync_bin=$(command -v rsync-no-vanished)
+    else
+        rsync_bin=$(command -v rsync)
+    fi
     # Build the final Rsync command
 
     # Rsync main options

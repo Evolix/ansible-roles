@@ -28,14 +28,17 @@
     owner: root
     group: root
 
-- name: copy evobackupctl script
+- name: copy scripts
   ansible.builtin.copy:
-    src: upstream/bin/evobackupctl
-    dest: "{{ evobackup_client__bin_dir }}/evobackupctl"
+    src: "upstream/bin/{{ item }}"
+    dest: "{{ evobackup_client__bin_dir }}/{{ item }}"
     force: True
     mode: "0755"
     owner: root
     group: root
+  loop:
+    - evobackupctl
+    - rsync-no-vanished
 
 - name: LIBDIR is customized in evobackupctl
   ansible.builtin.replace:
