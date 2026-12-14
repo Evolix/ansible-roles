@@ -43,13 +43,19 @@ else
     chmod 755 /etc/init.d/apache2-$SUFFIX
 fi
 
-mount -o remount,rw /usr
 echo -n Setting up symlinks: 
 for a in a2enmod a2dismod a2ensite a2dissite a2enconf a2disconf apache2ctl ; do
-	echo -n " $a-$SUFFIX"
-	ln -s /usr/sbin/$a /usr/local/sbin/$a-$SUFFIX
+    echo -n " $a-$SUFFIX"
+    if findmnt -O ro /usr >/dev/null; then
+        # unshare avoid side-effects from remounting /usr and /bin/sh is needed to do two actions.
+        # '/bin/sh -c' has the following syntax: 'sh -c command_string [command_name [argument...]]'
+        # where arguments are $1, $2, and so on. (command_name in $0)
+        # This is slightly safer than using double-quotes for command_string
+        unshare -m /bin/sh -c 'mount -o remount,rw /usr && ln -s "$1" "$2"' "ln" "/usr/sbin/$a" "/usr/local/sbin/$a-$SUFFIX"
+    else
+        ln -s "/usr/sbin/$a" "/usr/local/sbin/$a-$SUFFIX"
+    fi
 done
-mount -o remount /usr
 echo
 
 echo Setting up /etc/logrotate.d/apache2-$SUFFIX and /var/log/apache2-$SUFFIX ...
