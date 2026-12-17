@@ -20,18 +20,25 @@ The **patch** part is incremented if multiple releases happen the same month
 * fail2ban: new jails apache-evasive2 and recidive-apache-evasive2 [UNTESTED]
 * nginx: new snippet file dedicated to overriding the default vhost
 * nrpe-check-pve: new role for PVE checks
+* openvpn: add `openvpn_ccd` and `openvpn_ccd_default_template`
+* openvpn: add `openvpn_server_template`
 
 ### Changed
 
 * evobackup-client: upstream release 26.11
 * listupgrade: upstream release 26.11
 * nagios-nrpe: use correct check for clamav db freshness
-* squid: add ^packagecloud.io$ for Crowdsec
+* squid: add `^packagecloud.io$` for Crowdsec
+* apache-multi: add and use a custom apache2-setup-instance
 
 ### Fixed
 
+* apache-multi: keep `ipaddr_whitelist.conf`only in the front instance
+* apache-multi: use `apache_multi_front_dir` in `evolinux-default.conf.j2`
+* apache-multi: use relative links for apache template confs
 * certbot: fix permissions for deployed certificates in HAProxy/HAPEE
-* nginx: better detection of "server_tokens" directive
+* evoadmin-web: configure `remote_ip` for evoadmin backend apache instance
+* nginx: better detection of `server_tokens` directive
 
 ### Removed
 
@@ -53,8 +60,6 @@ The **patch** part is incremented if multiple releases happen the same month
 * php-multi: add phpsessionclean@ systemd's units
 * php-multi: install `cpp`
 * postgresql: add `postgresql_custom_datadir`
-* openvpn: add `openvpn_ccd` and `openvpn_ccd_default_template`
-* openvpn: add `openvpn_server_template`
 
 ### Changed
 
@@ -76,14 +81,13 @@ The **patch** part is incremented if multiple releases happen the same month
 * php-multi: add `pdoman-system-prune.timer`
 * php-multi: configure `podman auto-update` as an attended process
 * php-multi: manually manage images and containers lifecycle
-* php-multi: php-fpm*.service depend on sd_notify from php-fpm
+* php-multi: `php-fpm*.service` depend on `sd_notify` from php-fpm
 * php-multi: rename units php-fpmX.Y to phpX.Y
-* php-multi: set env PHP_INI_SCAN_DIR to search config in
+* php-multi: set env `PHP_INI_SCAN_DIR` to search config in
 * php-multi: use a single Containerfile.in instead of multilple Containerfile
 * php-multi: use complete containers names
 * redis: create directory `redis_data_dir_prefix` at runtime if missing
-* webapps/evoadmin-web: Clone packweb-debian13 if evoadmin_multiinstance #255
-* apache-multi: add and use a custom apache2-setup-instance
+* webapps/evoadmin-web: Clone packweb-debian13 if `evoadmin_multiinstance` #255
 
 ### Fixed
 
@@ -101,10 +105,6 @@ The **patch** part is incremented if multiple releases happen the same month
 * php-multi: typo in php7.3.build
 * prometheus: configure vmagent to always use prometheus compatible names
 * redis: Do not add `Alias=` directive to instanced service
-* apache-multi: keep `ipaddr_whitelist.conf`only in the front instance
-* apache-multi: use relative links for apache template confs
-* evoadmin-web: configure remote_ip for evoadmin backend apache instance
-* apache-multi: use `apache_multi_front_dir` in `evolinux-default.conf.j2`
 
 ### Removed
 
