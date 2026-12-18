@@ -39,6 +39,7 @@ The **patch** part is incremented if multiple releases happen the same month
 * certbot: fix permissions for deployed certificates in HAProxy/HAPEE
 * evoadmin-web: configure `remote_ip` for evoadmin backend apache instance
 * nginx: better detection of `server_tokens` directive
+* php-multi: attempt to ensure that builds will be started (and ended) before the containers when both are queued at the same time
 
 ### Removed
 

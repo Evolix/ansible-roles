@@ -10,3 +10,6 @@ Pull=never
 PodmanArgs=--cpp-flag=-DPHP_VERSION=73
 
 SetWorkingDirectory=/var/lib/evolinux/containers/
+
+[Unit]
+Before=php7.3.service
