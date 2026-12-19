@@ -30,6 +30,8 @@ The **patch** part is incremented if multiple releases happen the same month
 * nagios-nrpe: use correct check for clamav db freshness
 * squid: add `^packagecloud.io$` for Crowdsec
 * apache-multi: add and use a custom apache2-setup-instance
+* apache: add UA "msh-pdfmin" to badbots list
+* nginx: add UA "msh-pdfmin" to badbots list
 
 ### Fixed
 
