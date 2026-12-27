@@ -18,6 +18,7 @@ The **patch** part is incremented if multiple releases happen the same month
 * apache: no more ITK in Debian 13 [UNTESTED]
 * evolinux-base: Install wtmpdb on Debian 13 Trixie and newer
 * fail2ban: new jails apache-evasive2 and recidive-apache-evasive2 [UNTESTED]
+* fail2ban: add ipset action [UNTESTED]
 * nginx: new snippet file dedicated to overriding the default vhost
 * nrpe-check-pve: new role for PVE checks
 * openvpn: add `openvpn_ccd` and `openvpn_ccd_default_template`

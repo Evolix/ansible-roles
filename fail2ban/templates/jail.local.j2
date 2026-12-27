@@ -70,7 +70,8 @@ maxretry = 30
 findtime = 10
 bantime = 60
 #banaction = dummy
-banaction = %(banaction_allports)s
+#banaction = %(banaction_allports)s
+banaction = ipset
 
 [recidive-apache-evasive2]
 enabled = {{ fail2ban_recidive_apache_evasive2 }}
@@ -81,7 +82,8 @@ findtime = 1d
 bantime = 600
 bantime.increment = true
 bantime.multipliers = 1 6 12 144 144 1008 1008 1008
-banaction = %(banaction_allports)s
+#banaction = %(banaction_allports)s
+banaction = ipset
 action = %(action_mwl)s
 destemail = {{ fail2ban_alert_email or general_alert_email | mandatory }}
 

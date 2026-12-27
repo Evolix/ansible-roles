@@ -46,6 +46,18 @@
   tags:
     - fail2ban
 
+- name: custom actions are installed
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: /etc/fail2ban/actions.d/
+    mode: "0644"
+  loop:
+    - ipset.conf
+  notify: restart fail2ban
+  tags:
+    - fail2ban
+
+
 - name: custom filters are installed
   ansible.builtin.copy:
     src: "{{ item }}"
