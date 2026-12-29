@@ -148,6 +148,7 @@
     mode: "0640"
     force: false
   loop:
+    - "evolinux-modsec.conf"
     - "zzz-evolinux-custom.conf"
   notify: "Reload apache front vhost"
   tags:
@@ -258,6 +259,16 @@
   register: "cmd_a2enmod_front"
   changed_when: "'Enabling module' in cmd_a2enmod_front.stdout"
   notify: "Reload apache front vhost"
+  tags:
+    - "apache"
+
+- name: "Ensure Apache modules configs are enabled"
+  ansible.builtin.command:
+    cmd: "/usr/local/sbin/a2enconf-front {{ item }}"
+  register: command_result
+  changed_when: "'Enabling' in command_result.stderr"
+  loop:
+    - evolinux-modsec
   tags:
     - "apache"
 
